@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINORA | User Details</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #123D30;
+            --deep: #09291F;
+            --gold: #D6B875;
+            --gold-dark: #8A7650;
+            --ivory: #F8F5ED;
+            --white: #FFFFFF;
+            --muted: #829188;
+            --border: #E8E5DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ivory);
+            color: var(--deep);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            min-height: 100vh;
+            background: var(--deep);
+            color: var(--white);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .brand-sub {
+            color: #B9C7BD;
+            font-size: 10px;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .admin-label {
+            margin-top: 45px;
+            margin-bottom: 15px;
+            font-size: 10px;
+            color: #A7B7AD;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #E3EAE5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(214,184,117,0.15);
+            color: var(--gold);
+            transform: translateX(3px);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom form {
+            margin-top: 20px;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 9px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s ease;
+        }
+
+        .logout:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(214,184,117,0.08);
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .back:hover {
+            color: var(--green);
+            transform: translateX(-3px);
+        }
+
+        .eyebrow {
+            color: var(--gold-dark);
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-top: 9px;
+            color: var(--deep);
+        }
+
+        h2 {
+            font-size: 20px;
+            color: var(--green);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 9px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* NOTICE */
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #F4EEDC;
+            color: #80652C;
+            padding: 15px 17px;
+            border: 1px solid #E9DDBB;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 23px;
+        }
+
+        .notice-icon {
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 26px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 22px rgba(9,41,31,0.045);
+            transition: 0.25s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 9px 28px rgba(9,41,31,0.07);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .panel-icon {
+            width: 37px;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F3EFE3;
+            color: var(--gold-dark);
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        /* DETAILS */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail-item {
+            padding: 17px;
+            background: var(--ivory);
+            border: 1px solid transparent;
+            border-radius: 11px;
+            min-width: 0;
+            transition: 0.2s ease;
+        }
+
+        .detail-item:hover {
+            border-color: #E5D8B8;
+            background: #FBF9F3;
+        }
+
+        .detail-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green);
+            margin-top: 9px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .status.active {
+            background: #E5F1E8;
+            color: #28633C;
+        }
+
+        .status.inactive {
+            background: #F8E9E5;
+            color: #A04436;
+        }
+
+        .status.pending {
+            background: #F5EEDC;
+            color: #80652C;
+        }
+
+        /* COUNTS */
+
+        .count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 29px;
+            height: 27px;
+            padding: 0 9px;
+            background: #F1EBD9;
+            color: #80652C;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            color: var(--muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 14px 12px;
+            background: #FAF9F5;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        td {
+            padding: 16px 12px;
+            font-size: 12px;
+            color: #52645A;
+            border-bottom: 1px solid #F0EEE8;
+            line-height: 1.6;
+        }
+
+        tbody tr {
+            transition: 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #FBFAF6;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            background: #FAF9F5;
+            border: 1px dashed #DED9CB;
+            border-radius: 11px;
+        }
+
+        .empty-icon {
+            font-size: 27px;
+            margin-bottom: 10px;
+            opacity: 0.75;
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            text-align: center;
+            color: #9A9F97;
+            font-size: 10px;
+            padding: 12px 0 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .main {
+                padding: 25px;
+            }
+
+            .sidebar {
+                width: 220px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .admin-label {
+                margin-top: 22px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .panel-heading {
+                align-items: flex-start;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div>
+            <div class="brand">KINORA</div>
+            <div class="brand-sub">SECURE FAMILY RECORDS</div>
+        </div>
+
+        <div class="admin-label">Administration</div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="nav-link">
+            ◈ &nbsp; Dashboard
+        </a>
+
+        <a href="{{ url_for('admin.users') }}"
+           class="nav-link active">
+            ♙ &nbsp; User Accounts
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-label">Account</div>
+
+            <form method="POST"
+                  action="{{ url_for('auth.logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout">
+                    Log Out
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <a href="{{ url_for('admin.users') }}"
+           class="back">
+            ← Back to User Accounts
+        </a>
+
+        <div class="eyebrow">
+            KINORA CONTROL CENTER
+        </div>
+
+        <h1>User Details</h1>
+
+        <p class="subtitle">
+            View the registered account and its associated family records.
+        </p>
+
+
+        <!-- PRIVACY NOTICE -->
+
+        <div class="notice">
+            <span class="notice-icon">◈</span>
+
+            <span>
+                <strong>Privacy Protected</strong><br>
+                Private family documents are not displayed or downloadable
+                from the Master Admin dashboard. Only document summary
+                information is shown here.
+            </span>
+        </div>
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-title-wrap">
+                    <div class="panel-icon">♙</div>
+                    <h2>Account Information</h2>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <div class="detail-label">Full Name</div>
+                    <div class="detail-value">
+                        {{ user.full_name }}
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Mobile Number</div>
+                    <div class="detail-value">
+                        {{ user.phone_number or "Not provided" }}
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value">
+                        {{ user.email or "Not provided" }}
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Account Status</div>
+                    <div class="detail-value">
+
+                        <span class="status {{ user.account_status }}">
+                            {{ user.account_status|capitalize }}
+                        </span>
+
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Mobile Verification</div>
+                    <div class="detail-value">
+                        {{ "Verified" if user.is_phone_verified else "Not verified" }}
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Registration Date</div>
+                    <div class="detail-value">
+
+                        {% if user.created_at %}
+                            {{ user.created_at.strftime("%d %B %Y") }}
+                        {% else %}
+                            —
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAMILY PROFILE -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-title-wrap">
+                    <div class="panel-icon">⌂</div>
+                    <h2>Family Profile</h2>
+                </div>
+
+            </div>
+
+            {% if family_profile %}
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+                        <div class="detail-label">Family Name</div>
+                        <div class="detail-value">
+                            {{ family_profile.family_name }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Number</div>
+                        <div class="detail-value">
+                            {{ family_profile.contact_number or "Not provided" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">City</div>
+                        <div class="detail-value">
+                            {{ family_profile.city or "Not provided" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">District</div>
+                        <div class="detail-value">
+                            {{ family_profile.district or "Not provided" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">State</div>
+                        <div class="detail-value">
+                            {{ family_profile.state or "Not provided" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">PIN Code</div>
+                        <div class="detail-value">
+                            {{ family_profile.pin_code or "Not provided" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item"
+                         style="grid-column: 1 / -1;">
+
+                        <div class="detail-label">Address</div>
+
+                        <div class="detail-value">
+                            {{ family_profile.address or "Not provided" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">⌂</div>
+                    <p class="empty">
+                        This user has not created a family profile yet.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- FAMILY MEMBERS -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-title-wrap">
+                    <div class="panel-icon">♧</div>
+                    <h2>Family Members</h2>
+                </div>
+
+                <span class="count">
+                    {{ members|length }}
+                </span>
+
+            </div>
+
+            {% if members %}
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Relationship</th>
+                                <th>Education</th>
+                                <th>Occupation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for member in members %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ member.full_name }}
+                                    </td>
+
+                                    <td>
+                                        {{ member.relationship or "—" }}
+                                    </td>
+
+                                    <td>
+                                        {{ member.education or "—" }}
+                                    </td>
+
+                                    <td>
+                                        {{ member.occupation or "—" }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">♧</div>
+                    <p class="empty">
+                        No family members have been added yet.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- DOCUMENT SUMMARY -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div class="panel-title-wrap">
+                    <div class="panel-icon">▤</div>
+                    <h2>Family Documents</h2>
+                </div>
+
+                <span class="count">
+                    {{ documents|length }}
+                </span>
+
+            </div>
+
+            {% if documents %}
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>Category</th>
+                                <th>File Type</th>
+                                <th>Uploaded Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for document in documents %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ document.document_name }}
+                                    </td>
+
+                                    <td>
+                                        {{ document.category }}
+                                    </td>
+
+                                    <td>
+                                        {{ document.file_type }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if document.uploaded_at %}
+                                            {{ document.uploaded_at.strftime("%d %b %Y") }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <p class="empty">
+                        No family documents have been uploaded yet.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <div class="page-footer">
+            KINORA · SECURE FAMILY RECORDS MANAGEMENT
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

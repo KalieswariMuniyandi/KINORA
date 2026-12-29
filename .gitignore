@@ -1,0 +1,42 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Private environment settings
+.env
+.env.*
+
+# Allow the example template
+!.env.example
+
+# Local database and private data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded private documents
+uploads/
+private_storage/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+# Private member photos
+member_photos/
+
+# Old backup files
+app/routes/auth copy.py
+app/services/mobile_otp_service copy.py
+app/static/uploads

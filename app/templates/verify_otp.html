@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Mobile | KINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #123D30;
+            --deep-green: #09291F;
+            --gold: #D6B875;
+            --ivory: #F8F5ED;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, #245440, transparent 35%),
+                radial-gradient(circle at 85% 85%, #294B39, transparent 35%),
+                var(--deep-green);
+            overflow-x: hidden;
+        }
+
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(214,184,117,.13);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .glow.one {
+            top: -130px;
+            left: -100px;
+        }
+
+        .glow.two {
+            bottom: -130px;
+            right: -100px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 455px;
+            padding: 43px 38px;
+            background: var(--ivory);
+            border: 1px solid rgba(214,184,117,.7);
+            border-radius: 22px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.3);
+            text-align: center;
+            animation: appear .7s ease both;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            letter-spacing: 4px;
+            color: var(--green);
+        }
+
+        .logo span {
+            color: #B99A54;
+        }
+
+        .tagline {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #858276;
+            margin-top: 5px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            border-radius: 10px;
+            background: var(--gold);
+            margin: 18px auto 28px;
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            font-size: 31px;
+            color: #A4843D;
+            background: #F0E8D3;
+            border: 1px solid var(--gold);
+            box-shadow: 0 8px 25px rgba(214,184,117,.2);
+        }
+
+        h1 {
+            color: var(--green);
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #77766C;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .messages {
+            margin-bottom: 17px;
+        }
+
+        .message {
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .message.error {
+            background: #FCE8E6;
+            color: #A12B24;
+        }
+
+        .message.success {
+            background: #E5F3E9;
+            color: #21613B;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        input[name="otp"] {
+            width: 100%;
+            height: 58px;
+            border: 1px solid #DAD8CE;
+            border-radius: 11px;
+            background: white;
+            color: var(--green);
+            text-align: center;
+            font-family: inherit;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 12px;
+            padding-left: 17px;
+            outline: none;
+            transition: .3s;
+        }
+
+        input[name="otp"]:focus {
+            border-color: #B99A54;
+            box-shadow: 0 0 0 4px rgba(214,184,117,.15);
+        }
+
+        .hint {
+            text-align: left;
+            color: #858276;
+            font-size: 10px;
+            margin-top: 9px;
+        }
+
+        .submit {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 23px;
+            background: linear-gradient(110deg,#123D30,#1D5943);
+            color: var(--gold);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(18,61,48,.25);
+        }
+
+        .resend {
+            margin-top: 22px;
+            padding-top: 19px;
+            border-top: 1px solid #E4E0D5;
+        }
+
+        .resend p {
+            color: #858276;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .resend button {
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--green);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .resend button:hover {
+            background: #F0E8D3;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding-top: 17px;
+            border-top: 1px solid #E4E0D5;
+            color: #858276;
+            font-size: 10px;
+        }
+
+        @media(max-width: 480px) {
+            .card {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <main class="card">
+
+        <div class="logo">KIN<span>ORA</span></div>
+        <div class="tagline">SECURE FAMILY RECORDS</div>
+
+        <div class="gold-line"></div>
+
+        <div class="icon">✉</div>
+
+        <h1>Verify Your Mobile</h1>
+
+        <p class="description">
+            Enter the six-digit verification code
+            to confirm your mobile number and activate
+            your KINORA account.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.verify_otp') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <label for="otp">SIX-DIGIT OTP</label>
+
+            <input
+                type="text"
+                id="otp"
+                name="otp"
+                placeholder="000000"
+                maxlength="6"
+                minlength="6"
+                pattern="[0-9]{6}"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                required
+            >
+
+            <p class="hint">
+                OTP expires in 5 minutes.
+            </p>
+
+            <button type="submit" class="submit">
+                VERIFY & ACTIVATE ACCOUNT →
+            </button>
+
+        </form>
+
+        <div class="resend">
+
+            <p>Didn't receive a verification code?</p>
+
+            <form method="POST" action="{{ url_for('auth.resend_otp') }}">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button type="submit">
+                    RESEND OTP
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="footer">
+            🔐 Protected by KINORA Security
+        </div>
+
+    </main>
+
+</body>
+</html>

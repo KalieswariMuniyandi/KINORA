@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINORA | User Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --forest: #123D30;
+            --emerald: #205744;
+            --gold: #D6B875;
+            --gold-light: #EBD9A5;
+            --ivory: #F8F5ED;
+            --white: #FFFFFF;
+            --text: #183D30;
+            --muted: #85877E;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 85% 8%, rgba(214,184,117,0.22), transparent 32%),
+                radial-gradient(ellipse at 12% 55%, rgba(18,61,48,0.10), transparent 35%),
+                radial-gradient(ellipse at 75% 90%, rgba(214,184,117,0.13), transparent 30%),
+                linear-gradient(135deg, #FBF9F3 0%, #F5F1E7 50%, #F8F5ED 100%);
+            background-attachment: fixed;
+        }
+
+        .ambient {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            filter: blur(2px);
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .ambient.one {
+            width: 300px;
+            height: 300px;
+            background: rgba(214,184,117,0.12);
+            top: 8%;
+            right: 8%;
+        }
+
+        .ambient.two {
+            width: 230px;
+            height: 230px;
+            background: rgba(18,61,48,0.07);
+            bottom: 5%;
+            left: 15%;
+            animation-delay: -4s;
+        }
+
+        .ambient.three {
+            width: 150px;
+            height: 150px;
+            background: rgba(214,184,117,0.13);
+            top: 55%;
+            right: 25%;
+            animation-delay: -7s;
+        }
+
+        @keyframes float {
+            from { transform: translate3d(0,0,0); }
+            to { transform: translate3d(25px,-25px,0); }
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            padding: 35px 22px;
+            background:
+                radial-gradient(circle at top right, rgba(214,184,117,0.13), transparent 35%),
+                linear-gradient(160deg, #123D30, #0D3025);
+            color: white;
+            z-index: 10;
+            box-shadow: 8px 0 35px rgba(18,61,48,0.12);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--gold-light);
+            letter-spacing: 4px;
+        }
+
+        .tagline {
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            margin-top: 7px;
+            color: #D8D4C7;
+        }
+
+        .brand-line {
+            width: 55px;
+            height: 2px;
+            background: var(--gold);
+            margin-top: 23px;
+            border-radius: 5px;
+        }
+
+        .menu-label {
+            margin-top: 55px;
+            margin-bottom: 15px;
+            font-size: 10px;
+            color: #AAB8AE;
+            letter-spacing: 2px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px 14px;
+            margin-bottom: 9px;
+            border-radius: 11px;
+            color: #E8E5DA;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            color: var(--gold-light);
+            background: rgba(214,184,117,0.15);
+            transform: translateX(4px);
+        }
+
+        .menu-icon {
+            font-size: 18px;
+            width: 22px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 22px;
+            right: 22px;
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 20px;
+            color: #B9C5BC;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* Main */
+
+        .main {
+            margin-left: 255px;
+            padding: 35px 45px;
+            min-height: 100vh;
+            width: calc(100% - 255px);
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .welcome {
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-badge {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: var(--forest);
+            color: var(--gold-light);
+            font-weight: 700;
+            border: 2px solid var(--gold);
+        }
+
+        .logout {
+            background: var(--forest);
+            color: var(--gold-light);
+            padding: 12px 20px;
+            border: 1px solid var(--gold);
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: var(--emerald);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(18,61,48,0.18);
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 43px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(214,184,117,0.19), transparent 30%),
+                linear-gradient(120deg, #123D30, #205744);
+            color: white;
+            box-shadow: 0 15px 35px rgba(18,61,48,0.15);
+            border: 1px solid rgba(214,184,117,0.35);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -80px;
+            top: -110px;
+            border: 1px solid rgba(235,217,165,0.25);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            right: -40px;
+            top: -75px;
+            border: 1px solid rgba(235,217,165,0.20);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 13px;
+            border: 1px solid rgba(235,217,165,0.4);
+            border-radius: 30px;
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 35px;
+            margin-bottom: 13px;
+        }
+
+        .hero p {
+            color: #E8E5DA;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 55px;
+            bottom: 25px;
+            font-size: 75px;
+            color: rgba(235,217,165,0.20);
+        }
+
+        /* Workspace */
+
+        .section-heading {
+            margin: 38px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            display: block;
+            min-width: 0;
+            min-height: 205px;
+            background: rgba(255,255,255,0.78);
+            backdrop-filter: blur(12px);
+            padding: 27px;
+            border-radius: 17px;
+            border: 1px solid rgba(214,184,117,0.35);
+            box-shadow: 0 7px 24px rgba(30,50,40,0.045);
+            transition: 0.35s ease;
+        }
+
+        a.card {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: 0.35s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(30,50,40,0.10);
+            border-color: var(--gold);
+        }
+
+        .card:hover::before {
+            height: 100%;
+        }
+
+        .card-icon {
+            width: 49px;
+            height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: #F3EFE2;
+            color: var(--forest);
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .card-arrow {
+            display: inline-block;
+            margin-top: 19px;
+            color: #987A3D;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Security */
+
+        .security-panel {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 25px;
+            border-radius: 15px;
+            background: rgba(18,61,48,0.06);
+            border: 1px solid rgba(18,61,48,0.10);
+        }
+
+        .security-icon {
+            font-size: 27px;
+            color: var(--forest);
+        }
+
+        .security-panel h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .security-panel p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 45px;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(18,61,48,0.10);
+            color: #92958C;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                width: calc(100% - 210px);
+                padding: 28px;
+            }
+
+            .hero-decoration {
+                opacity: 0.4;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .menu-label {
+                margin-top: 25px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px;
+            }
+
+            .topbar h1 {
+                font-size: 27px;
+            }
+
+            .hero {
+                padding: 28px 23px;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient one"></div>
+    <div class="ambient two"></div>
+    <div class="ambient three"></div>
+
+    <aside class="sidebar">
+
+        <div class="logo">KINORA</div>
+
+        <div class="tagline">
+            SECURE FAMILY RECORDS
+        </div>
+
+        <div class="brand-line"></div>
+
+        <div class="menu-label">
+            WORKSPACE
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('main.dashboard') }}" class="active">
+                <span class="menu-icon">◈</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('family.profile') }}">
+                <span class="menu-icon">♧</span>
+                Family Profile
+            </a>
+
+            <a href="{{ url_for('members.member_list') }}">
+                <span class="menu-icon">♙</span>
+                Family Members
+            </a>
+
+            <a href="#">
+                <span class="menu-icon">▤</span>
+                My Documents
+            </a>
+
+            <a href="#">
+                <span class="menu-icon">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            Your family's memories.<br>
+            Protected for generations.
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+
+                <p class="welcome">
+                    Welcome back, {{ user.full_name }}!
+                    Your family workspace awaits.
+                </p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="profile-badge">
+                    {{ user.full_name[0]|upper }}
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('auth.logout') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button class="logout" type="submit">
+                        Logout →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ✦ YOUR PRIVATE FAMILY SPACE
+                </div>
+
+                <h2>Your Family. Your Legacy.</h2>
+
+                <p>
+                    Welcome to KINORA. Bring your family's
+                    important information together, organize
+                    valuable records and preserve your family
+                    legacy in one secure digital space.
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">
+                ✧
+            </div>
+
+        </section>
+
+        <div class="section-heading">
+
+            <h2>Your Family Workspace</h2>
+
+            <p>
+                Everything important, thoughtfully organized in one place.
+            </p>
+
+        </div>
+
+        <section class="cards">
+
+            <a href="{{ url_for('family.profile') }}" class="card">
+
+                <div class="card-icon">♧</div>
+
+                <h3>Family Profile</h3>
+
+                <p>
+                    Create and manage your family's
+                    essential information in one place.
+                </p>
+
+                <span class="card-arrow">
+                    Explore →
+                </span>
+
+            </a>
+
+            <a href="{{ url_for('members.member_list') }}" class="card">
+
+                <div class="card-icon">♙</div>
+
+                <h3>Family Members</h3>
+
+                <p>
+                    Organize family member profiles
+                    and keep their information together.
+                </p>
+
+                <span class="card-arrow">
+                    Explore →
+                </span>
+
+            </a>
+
+            <div class="card">
+
+                <div class="card-icon">▤</div>
+
+                <h3>Family Documents</h3>
+
+                <p>
+                    Keep important family records
+                    organized in a secure workspace.
+                </p>
+
+                <span class="card-arrow">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">⚙</div>
+
+                <h3>Account Settings</h3>
+
+                <p>
+                    Manage your account information
+                    and security preferences.
+                </p>
+
+                <span class="card-arrow">
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="security-panel">
+
+            <div class="security-icon">◈</div>
+
+            <div>
+                <h3>Your Privacy Matters</h3>
+
+                <p>
+                    KINORA is designed to keep each family's
+                    records private and separate from other accounts.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+
+            © 2026 KINORA · Secure Family Records
+
+            <br>
+
+            A smarter way to preserve your family legacy.
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
