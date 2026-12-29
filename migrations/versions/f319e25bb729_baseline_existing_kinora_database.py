@@ -1,15 +1,14 @@
-"""Baseline existing KINORA database
+
+"""Create initial KINORA users table
 
 Revision ID: f319e25bb729
-Revises: 
-Create Date: 2026-12-28 10:22:43.399941
-
+Revises:
 """
+
 from alembic import op
 import sqlalchemy as sa
 
 
-# revision identifiers, used by Alembic.
 revision = 'f319e25bb729'
 down_revision = None
 branch_labels = None
@@ -17,8 +16,32 @@ depends_on = None
 
 
 def upgrade():
-    pass
+
+    op.create_table(
+        'users',
+
+        sa.Column('id', sa.Integer(), nullable=False),
+        sa.Column('full_name', sa.String(length=100), nullable=False),
+        sa.Column('email', sa.String(length=255), nullable=False),
+        sa.Column('password_hash', sa.String(length=255), nullable=False),
+        sa.Column('role', sa.String(length=20), nullable=False),
+        sa.Column('is_email_verified', sa.Boolean(), nullable=False),
+        sa.Column('account_status', sa.String(length=20), nullable=False),
+        sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
+
+        sa.PrimaryKeyConstraint('id'),
+        sa.UniqueConstraint('email')
+    )
+
+    op.create_index(
+        'ix_users_email',
+        'users',
+        ['email'],
+        unique=True
+    )
 
 
 def downgrade():
-    pass
+
+    op.drop_index('ix_users_email', table_name='users')
+    op.drop_table('users')
