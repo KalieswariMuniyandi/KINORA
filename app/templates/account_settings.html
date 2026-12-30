@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | KINORA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5ef;
+            color: #183b2e;
+            min-height: 100vh;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .header {
+            background: #123b2d;
+            color: #fffaf0;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #e8d8aa;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e8dfc9;
+            box-shadow: 0 8px 25px rgba(20, 50, 35, 0.07);
+        }
+
+        .field {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8d2c3;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #b99a50;
+            box-shadow: 0 0 0 3px rgba(185, 154, 80, 0.12);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        button, .back {
+            padding: 13px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: #123b2d;
+            color: #fffaf0;
+            border: none;
+        }
+
+        button:hover {
+            background: #205640;
+        }
+
+        .back {
+            background: #eee9dc;
+            color: #183b2e;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            background: #f4efe1;
+            color: #254c38;
+        }
+
+        @media (max-width: 500px) {
+            .header, .card {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Account Settings</h1>
+        <p>Manage and update your KINORA account information.</p>
+    </div>
+
+    <div class="card">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('main.account_settings') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="field">
+                <label for="full_name">Full Name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    value="{{ user.full_name or '' }}"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user.email or '' }}"
+                >
+            </div>
+
+            <div class="field">
+                <label for="phone_number">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="phone_number"
+                    name="phone_number"
+                    value="{{ user.phone_number or '' }}"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10"
+                    required
+                >
+            </div>
+
+            <div class="buttons">
+                <button type="submit">Save Changes</button>
+                <a href="{{ url_for('main.dashboard') }}" class="back">
+                    Back to Dashboard
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+</body>
+</html>
