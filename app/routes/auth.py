@@ -1,5 +1,6 @@
 
 import re
+import hmac
 
 from flask import (
     Blueprint,
@@ -8,9 +9,10 @@ from flask import (
     redirect,
     url_for,
     flash,
-    session
+    session,
+    current_app,
+    abort
 )
-
 from sqlalchemy.exc import IntegrityError
 
 from app.extensions import db, limiter
@@ -152,6 +154,166 @@ def register():
 
 
 # --------------------------------------------------
+# ONE-TIME MASTER ADMIN CREATION
+# --------------------------------------------------
+
+@auth_bp.route(
+    "/master-admin-setup",
+    methods=["GET", "POST"]
+)
+@limiter.limit("3 per hour", methods=["POST"])
+def master_admin_setup():
+
+    setup_key = current_app.config.get(
+        "MASTER_ADMIN_SETUP_KEY"
+    )
+
+    # Setup must remain unavailable without a secret key.
+    if not setup_key:
+        abort(404)
+
+    # Only one Master Admin can be created through setup.
+    existing_admin = User.query.filter_by(
+        role="master_admin"
+    ).first()
+
+    if existing_admin:
+        flash(
+            "Master Admin setup has already been completed.",
+            "error"
+        )
+        return redirect(url_for("auth.login"))
+
+    if request.method == "POST":
+
+        supplied_key = request.form.get(
+            "setup_key", ""
+        )
+
+        if not hmac.compare_digest(
+            str(setup_key),
+            str(supplied_key)
+        ):
+            flash(
+                "Invalid setup key.",
+                "error"
+            )
+            return render_template("master_admin_setup.html")
+
+        full_name = request.form.get(
+            "full_name", ""
+        ).strip()
+
+        mobile_number = request.form.get(
+            "mobile_number", ""
+        ).strip()
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password", ""
+        )
+
+        if not full_name or len(full_name) > 100:
+            flash("Enter a valid full name.", "error")
+            return render_template("master_admin_setup.html")
+
+        if not re.fullmatch(r"[6-9][0-9]{9}", mobile_number):
+            flash("Enter a valid 10-digit mobile number.", "error")
+            return render_template("master_admin_setup.html")
+
+        if len(password) < 12 or len(password) > 128:
+            flash(
+                "Password must contain 12 to 128 characters.",
+                "error"
+            )
+            return render_template("master_admin_setup.html")
+
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return render_template("master_admin_setup.html")
+
+        if email:
+            email_pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+            if not re.fullmatch(email_pattern, email):
+                flash("Enter a valid email address.", "error")
+                return render_template("master_admin_setup.html")
+
+        phone_number = "+91" + mobile_number
+
+        if User.query.filter_by(
+            phone_number=phone_number
+        ).first():
+            flash(
+                "This mobile number is already registered.",
+                "error"
+            )
+            return render_template("master_admin_setup.html")
+
+        if email and User.query.filter_by(email=email).first():
+            flash(
+                "This email is already registered.",
+                "error"
+            )
+            return render_template("master_admin_setup.html")
+
+        # Check again immediately before creation.
+        if User.query.filter_by(role="master_admin").first():
+            flash(
+                "A Master Admin already exists.",
+                "error"
+            )
+            return redirect(url_for("auth.login"))
+
+        new_admin = User(
+            full_name=full_name,
+            email=email or None,
+            phone_number=phone_number,
+            is_phone_verified=False,
+            role="master_admin",
+            account_status="active"
+        )
+
+        new_admin.set_password(password)
+
+        try:
+            db.session.add(new_admin)
+            db.session.commit()
+
+            flash(
+                "Master Admin account created. Please log in.",
+                "success"
+            )
+
+            return redirect(url_for("auth.login"))
+
+        except IntegrityError:
+            db.session.rollback()
+
+            flash(
+                "This mobile number or email is already registered.",
+                "error"
+            )
+
+        except Exception:
+            db.session.rollback()
+
+            flash(
+                "Unable to create Master Admin account.",
+                "error"
+            )
+
+    return render_template("master_admin_setup.html")
+
+
+# --------------------------------------------------
 # OTP TEMPORARILY POSTPONED
 # --------------------------------------------------
 
@@ -223,9 +385,7 @@ def login():
 
             return render_template("login.html")
 
-        # Create a fresh session after successful login.
         session.clear()
-
         session.permanent = True
 
         session["user_id"] = user.id
@@ -233,11 +393,9 @@ def login():
 
         flash("Login successful.", "success")
 
-        # Master Admin redirect
         if user.role == "master_admin":
             return redirect(url_for("admin.dashboard"))
 
-        # Normal User redirect
         return redirect(url_for("main.dashboard"))
 
     return render_template("login.html")

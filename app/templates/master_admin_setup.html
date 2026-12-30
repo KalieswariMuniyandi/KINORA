@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin Setup | KINORA</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #123D30;
+            --deep-green: #09291F;
+            --gold: #D6B875;
+            --ivory: #F8F5ED;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--deep-green);
+            color: var(--ivory);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 470px;
+            padding: 38px;
+            background: rgba(248,245,237,.07);
+            border: 1px solid rgba(214,184,117,.35);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        }
+
+        .brand {
+            text-align: center;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            letter-spacing: 4px;
+        }
+
+        h2 {
+            margin-top: 12px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            margin: 10px 0 25px;
+            text-align: center;
+            color: #d4d0c5;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid rgba(214,184,117,.35);
+            border-radius: 9px;
+            outline: none;
+            background: rgba(255,255,255,.08);
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--gold);
+            color: var(--deep-green);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 11px;
+            border-radius: 8px;
+            background: rgba(214,184,117,.12);
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .security {
+            margin-top: 20px;
+            color: #bdb9ad;
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media(max-width: 480px) {
+            .card { padding: 26px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="brand">KINORA</div>
+        <h2>Master Admin Setup</h2>
+
+        <p class="subtitle">
+            Create your separate Master Admin account.
+            This setup is available only once.
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Master Setup Key</label>
+            <input type="password" name="setup_key" required autocomplete="off">
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" maxlength="100" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="mobile_number" pattern="[6-9][0-9]{9}" maxlength="10" required>            
+
+            <label>Email (Optional)</label>
+            <input type="email" name="email" maxlength="255">
+
+            <label>Password</label>
+            <input type="password" name="password" minlength="12" maxlength="128" required autocomplete="new-password">
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" minlength="12" maxlength="128" required autocomplete="new-password">
+
+            <button type="submit">Create Master Admin</button>
+        </form>
+
+        <p class="security">
+            Restricted one-time setup. Keep your setup key private.
+        </p>
+    </main>
+</body>
+</html>

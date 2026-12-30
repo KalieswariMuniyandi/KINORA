@@ -20,13 +20,16 @@ class Config:
             "A valid SECRET_KEY must be configured in the .env file."
         )
 
-    # Database
+      # Database
+    MASTER_ADMIN_SETUP_KEY = os.getenv(
+        "MASTER_ADMIN_SETUP_KEY"
+    )
+
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
         "sqlite:///kinora_dev.db"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-
     # Session security
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
